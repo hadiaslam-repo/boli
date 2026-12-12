@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boli: Hinglish captions</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff4f8b'/%3E%3Cpath d='M8 12h16M8 20h10' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<main id="home" hidden>
+  <header class="home-head">
+    <span class="logo">boli</span>
+    <span class="lang">Hinglish</span>
+  </header>
+  <section class="intro">
+    <h1>Bolo. Captions ban jayenge.</h1>
+    <p>Drop in a video and get word-timed Hinglish captions you can style, fix and export.</p>
+  </section>
+  <label id="drop" class="drop" tabindex="0">
+    <input id="file" type="file" accept=".mp4,.mov,.m4v,.webm,.mkv,video/*" hidden>
+    <strong id="dropTitle">Choose a video or drop it here</strong>
+    <span>MP4, MOV, WebM or MKV, up to 2 GB</span>
+    <progress id="upload" max="1" value="0" hidden></progress>
+  </label>
+  <p id="homeError" class="error" role="alert" hidden></p>
+  <section id="recent" hidden>
+    <h2>Your videos</h2>
+    <ul id="projects"></ul>
+  </section>
+</main>
+
+<div id="editor" hidden>
+  <header class="bar">
+    <a class="logo" href="#" aria-label="All videos">boli</a>
+    <input id="title" aria-label="Video title" maxlength="120" spellcheck="false">
+    <span id="saved" role="status"></span>
+    <button id="undo" class="ghost" disabled>Undo</button>
+    <button id="srt" class="ghost">Download SRT</button>
+    <button id="export" class="primary">Export video</button>
+  </header>
+
+  <section class="captions" aria-label="Captions">
+    <div class="panel-head"><h2>Captions</h2><span id="count"></span></div>
+    <div id="notice" hidden></div>
+    <ol id="list"></ol>
+    <p class="tip">Enter splits a caption. Backspace at the start joins it to the one above.</p>
+  </section>
+
+  <section class="stage" aria-label="Preview">
+    <div class="frame" id="frame">
+      <video id="video" playsinline preload="auto"></video>
+      <canvas id="overlay"></canvas>
+    </div>
+    <div class="transport">
+      <button id="play" class="round" aria-label="Play"></button>
+      <span id="clock">0:00.0 / 0:00.0</span>
+    </div>
+  </section>
+
+  <aside class="style" aria-label="Style">
+    <h2>Template</h2>
+    <div id="templates" role="radiogroup" aria-label="Template"></div>
+    <h2>Adjust</h2>
+    <div id="controls"></div>
+  </aside>
+
+  <section class="timeline" aria-label="Timeline">
+    <div id="track" tabindex="0" role="slider" aria-label="Playhead" aria-valuemin="0">
+      <div id="lane">
+        <canvas id="wave"></canvas>
+        <div id="blocks"></div>
+        <div id="head"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<dialog id="exportBox" aria-labelledby="exportTitle">
+  <h2 id="exportTitle">Exporting your video</h2>
+  <progress id="exportBar" max="1" value="0"></progress>
+  <p id="exportText" role="status"></p>
+  <div class="row">
+    <button id="exportCancel" class="ghost">Cancel</button>
+    <a id="exportLink" class="primary" hidden>Download video</a>
+  </div>
+</dialog>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
